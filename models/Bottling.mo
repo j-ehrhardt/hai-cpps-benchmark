@@ -145,15 +145,15 @@ equation
   condition_is_empty_tank_B402.condition = tank_B402.level <= tank_B402.height*tankMinVol;
 // stategraph actions
   valveInRamp.u = max(command_valve_in_opening, var_valve_in);
-  valve_in.opening = valveInRamp.y;
+  valve_in.opening = noEvent(min(1.0, max(0.0, valveInRamp.y)));
   valvePumpRamp.u = command_valve_pump_P401_opening;
-  valve_pump_P401.opening = valvePumpRamp.y;
+  valve_pump_P401.opening = noEvent(min(1.0, max(0.0, valvePumpRamp.y)));
   pump_n_in = command_pump_P401_speed * var_pump_n;
   valveOutRamp.u = command_valve_out_opening;
-  valve_out.opening = valveOutRamp.y;
+  valve_out.opening = noEvent(min(1.0, max(0.0, valveOutRamp.y)));
 // anomalies
   leakingValveRamp.u = if (fault_window_active and anom_leaking) then 0.25 else 0.0;
-  leaking_valve.opening = leakingValveRamp.y;
+  leaking_valve.opening = noEvent(min(0.25, max(0.0, leakingValveRamp.y)));
   clogging_valve.opening = 1.0;
   var_valve_in = if (fault_window_active and anom_valve_in0) then 0.2 else 0.0;
   var_pump_n = if (fault_window_active and anom_pump50) then 0.5 else if (fault_window_active and anom_pump75) then 0.75 else 1.0;

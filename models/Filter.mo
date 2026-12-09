@@ -187,17 +187,17 @@ equation
   condition_is_empty_tank_B101.condition = tank_B101.level <= tank_B101.height*tankMinVol;
   state_is_empty_tank_B102.condition = tank_B102.level <= tank_B102.height*tankMinVol;
   valveInRamp.u = max(command_valve_in_opening, var_valve_in);
-  valve_in.opening = valveInRamp.y;
+  valve_in.opening = noEvent(min(1.0, max(0.0, valveInRamp.y)));
   valvePumpRamp.u = command_valve_pump_P101_opening;
-  valve_pump_P101.opening = valvePumpRamp.y;
+  valve_pump_P101.opening = noEvent(min(1.0, max(0.0, valvePumpRamp.y)));
   pump_n_in = command_pump_P101_speed * var_pump_n;
   // Keep the outlet shut outside its state; a minimum opening here empties B102.
   valveOutRamp.u = command_valve_out_opening;
-  valve_out.opening = valveOutRamp.y;
+  valve_out.opening = noEvent(min(1.0, max(0.0, valveOutRamp.y)));
 
   // anomalies
   leakingValveRamp.u = if fault_window_active and anom_leaking then 0.25 else 0.0;
-  leaking_valve.opening = leakingValveRamp.y;
+  leaking_valve.opening = noEvent(min(0.25, max(0.0, leakingValveRamp.y)));
   clogging_valve.opening = 1.0;
   pollution_value = if (fault_window_active and anom_pollution) then 1.0 else 0.5;
   var_valve_in = if (fault_window_active and anom_valve_in0) then 0.2 else 0.0;
@@ -257,7 +257,7 @@ equation
   connect(const1.y, division.u1) annotation(
     Line(points = {{-109, 110}, {-13, 110}, {-13, 108}, {-13.5, 108}, {-13.5, 106}, {-12, 106}}, color = {0, 0, 127}));
   connect(division.y, filterRamp.u);
-  connect(filterRamp.y, filter_F101.opening);
+  filter_F101.opening = noEvent(min(1.0, max(0.0, filterRamp.y)));
   connect(firstOrder.y, pump_P101.N_in) annotation(
     Line(points = {{-99, -190}, {-90, -190}, {-90, -160}}, color = {0, 0, 127}));
   connect(pipe1.port_b, clogging_valve.port_a) annotation(

@@ -367,6 +367,17 @@ class ExtendedOpenModelicaTests(unittest.TestCase):
             process_log = (artifacts.run_dir / "processPlant.log").read_text(
                 encoding="utf-8"
             )
+            with artifacts.raw_result.open(encoding="utf-8", newline="") as handle:
+                rows = csv.DictReader(handle)
+                openings = [name for name in rows.fieldnames if name.endswith(".opening")]
+                self.assertIn("distill0.valve_distill1.opening", openings)
+                for row in rows:
+                    for name in openings:
+                        value = float(row[name])
+                        self.assertTrue(
+                            0.0 <= value <= 1.0,
+                            f"{name} = {value} at t = {row['time']}",
+                        )
         self.assertEqual(artifacts.raw_validation["stop_time"], 500.0)
         self.assertNotIn("While solving non-linear system", process_log)
 

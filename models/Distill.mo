@@ -227,23 +227,23 @@ equation
   condition_is_empty_distill.condition = distill.level <= distill.height*tankMinVol;
   condition_is_empty_output_tanks.condition = tank_B102.level <= tank_B102.height*tankMinVol and tank_B103.level <= tank_B103.height*tankMinVol;
   valveInRamp.u = max(command_valve_in_opening, var_valve_in0);
-  valve_in.opening = valveInRamp.y;
+  valve_in.opening = noEvent(min(1.0, max(0.0, valveInRamp.y)));
   pump_n_in = command_pump_P101_speed * var_pump_n;
   valvePumpRamp.u = command_valve_pump_P101_opening;
-  valve_pump_P101.opening = valvePumpRamp.y;
+  valve_pump_P101.opening = noEvent(min(1.0, max(0.0, valvePumpRamp.y)));
   valveDistillRamp[1].u = command_valve_distill1_opening;
-  valve_distill1.opening = valveDistillRamp[1].y;
+  valve_distill1.opening = noEvent(min(1.0, max(0.0, valveDistillRamp[1].y)));
   heater_distill.Q_flow = command_heater_distill_heat_flow * var_heat;
   cooler_B102.Q_flow = command_cooler_B102_heat_flow;
 // -2000
   cooler_B103.Q_flow = command_cooler_B103_heat_flow;
 // -2000
   valveDistillRamp[2].u = command_valve_distill3_opening;
-  valve_distill3.opening = valveDistillRamp[2].y;
+  valve_distill3.opening = noEvent(min(1.0, max(0.0, valveDistillRamp[2].y)));
   valveOutRamp[1].u = command_valve_out0_opening;
   valveOutRamp[2].u = command_valve_out1_opening;
-  valve_out0.opening = valveOutRamp[1].y;
-  valve_out1.opening = valveOutRamp[2].y;
+  valve_out0.opening = noEvent(min(1.0, max(0.0, valveOutRamp[1].y)));
+  valve_out1.opening = noEvent(min(1.0, max(0.0, valveOutRamp[2].y)));
 // anomalies
   // A smooth command avoids an impulse in the pump pressure derivative at onset.
   leakRampProgress = if fault_window_active and anom_leaking then min(1.0, max(0.0, (time - anom_start) / leakRampDuration)) else 0.0;
